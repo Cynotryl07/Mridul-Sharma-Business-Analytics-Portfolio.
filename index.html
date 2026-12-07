@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+
+<title>Mridul Sharma | Business Analytics Portfolio</title>
+
+<meta name="description" content="Mridul Sharma's Business Analytics portfolio featuring business projects, analytical skills, education and certifications.">
+<meta property="og:title" content="Mridul Sharma | Business Analytics">
+<meta property="og:description" content="Turning business data into meaningful insights.">
+<meta property="og:type" content="website">
+
+<style>
+:root {
+  --bg: #080d1b;
+  --surface: #101a2e;
+  --surface2: #14213a;
+  --text: #f1f5ff;
+  --muted: #a4b1c8;
+  --accent: #62a9ff;
+  --accent2: #7cdbcf;
+  --border: rgba(255,255,255,.09);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+a { color:inherit; text-decoration:none; }
+
+.container {
+  width:min(1120px, 90%);
+  margin:auto;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,13,27,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:800;
+  color:var(--accent);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.nav-links a {
+  font-size:13px;
+  color:var(--muted);
+  transition:.2s;
+}
+
+.nav-links a:hover { color:var(--accent); }
+
+.menu-btn {
+  display:none;
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--surface);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:620px;
+  display:flex;
+  align-items:center;
+  padding:100px 0;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(53,115,205,.18),transparent 45%),
+    radial-gradient(ellipse at 10% 80%,rgba(54,177,169,.09),transparent 40%);
+}
+
+.hero-content { max-width:780px; }
+
+.eyebrow {
+  color:var(--accent2);
+  font-size:13px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+.hero h1 {
+  font-size:clamp(42px,7vw,75px);
+  line-height:1.12;
+  margin:22px 0;
+  letter-spacing:-2px;
+}
+
+.hero h1 span { color:var(--accent); }
+
+.hero p {
+  max-width:650px;
+  color:var(--muted);
+  font-size:17px;
+  margin-bottom:30px;
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.btn {
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:9px;
+  font-weight:700;
+  font-size:14px;
+  transition:.25s;
+}
+
+.btn-primary {
+  background:var(--accent);
+  color:#071225;
+}
+
+.btn-outline {
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+.btn:hover { transform:translateY(-3px); }
+
+section { padding:85px 0; }
+
+.section-heading { margin-bottom:35px; }
+
+.section-heading h2 {
+  font-size:clamp(28px,4vw,38px);
+  margin-bottom:8px;
+}
+
+.section-heading p { color:var(--muted); }
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:25px;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px;
+}
+
+.panel p { color:var(--muted); }
+
+.highlight {
+  color:var(--accent2);
+  font-weight:700;
+}
+
+.info-list {
+  display:grid;
+  gap:15px;
+}
+
+.info-item {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+  font-size:14px;
+}
+
+.info-item span:first-child { color:var(--muted); }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.project, .certificate, .skill-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:15px;
+  transition:.25s;
+}
+
+.project:hover, .certificate:hover, .skill-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--accent);
+}
+
+.project-tag {
+  display:inline-block;
+  color:var(--accent2);
+  background:rgba(124,219,207,.09);
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  margin-bottom:15px;
+}
+
+.project h3, .certificate h3, .skill-card h3 {
+  margin-bottom:10px;
+  font-size:19px;
+}
+
+.project p, .certificate p, .skill-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.project-link {
+  display:inline-block;
+  margin-top:18px;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:700;
+}
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.skill-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:15px;
+}
+
+.skill {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  padding:6px 11px;
+  border-radius:7px;
+  font-size:12px;
+  color:#dce7fa;
+}
+
+.timeline {
+  border-left:2px solid var(--accent);
+  margin-left:10px;
+  padding-left:25px;
+  display:grid;
+  gap:25px;
+}
+
+.timeline-item { position:relative; }
+
+.timeline-item::before {
+  content:"";
+  width:11px;
+  height:11px;
+  background:var(--accent);
+  border-radius:50%;
+  position:absolute;
+  left:-32px;
+  top:8px;
+}
+
+.timeline-item p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.cert-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.cert-date {
+  color:var(--accent2);
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.contact-box {
+  text-align:center;
+  background:linear-gradient(135deg,#12233d,#101a2e);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:55px 25px;
+}
+
+.contact-box p {
+  color:var(--muted);
+  margin:12px auto 25px;
+  max-width:580px;
+}
+
+footer {
+  padding:25px 0;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media(max-width:760px) {
+  .menu-btn { display:block; }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    width:100%;
+    background:var(--surface);
+    padding:22px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .nav-links.open { display:flex; }
+
+  .about-grid, .grid, .cert-grid, .skills-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero { min-height:540px; }
+  section { padding:65px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#home">MS.</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certificates</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Business Analytics | Aspiring Business Analyst</div>
+
+      <h1>
+        Hi, I'm <span>Mridul Sharma.</span>
+        <br>Turning Data Into Decisions.
+      </h1>
+
+      <p>
+        I am an MBA Business Analytics student interested in data analysis,
+        business intelligence and solving real-world business problems.
+        I enjoy transforming information into meaningful insights that
+        support better business decisions.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-primary" href="#projects">Explore My Work →</a>
+        <a class="btn btn-outline"
+           href="https://github.com/Cynotryl07"
+           target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Introduction</div>
+      <h2>About Me</h2>
+      <p>A little about my academic journey and interests.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="panel">
+        <p>
+          I am pursuing an <span class="highlight">MBA in Business Analytics
+          at Lovely Professional University</span>, after completing my
+          Bachelor of Commerce from Guru Nanak Dev University.
+        </p>
+        <br>
+        <p>
+          My interests include business intelligence, data-driven
+          decision-making, financial analysis and operations analytics.
+          Through academic projects and continuous learning, I am developing
+          the ability to understand business problems, analyse information
+          and communicate practical findings.
+        </p>
+        <br>
+        <p>
+          My goal is to build a career as a Business Analyst and contribute
+          to organisations through structured problem-solving and analytical
+          thinking.
+        </p>
+      </div>
+
+      <div class="panel info-list">
+        <div class="info-item">
+          <span>Degree</span><strong>MBA</strong>
+        </div>
+        <div class="info-item">
+          <span>Specialisation</span><strong>Business Analytics</strong>
+        </div>
+        <div class="info-item">
+          <span>University</span><strong>LPU</strong>
+        </div>
+        <div class="info-item">
+          <span>Undergraduate</span><strong>B.Com – GNDU</strong>
+        </div>
+        <div class="info-item">
+          <span>Career Interest</span><strong>Business Analyst</strong>
+        </div>
+        <div class="info-item">
+          <span>Location</span><strong>Himachal Pradesh, India</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">My Work</div>
+      <h2>Featured Projects</h2>
+      <p>Academic and analytical projects focused on business problems.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="project">
+        <span class="project-tag">Operations Analytics</span>
+        <h3>Food Distribution – Late Delivery Analysis</h3>
+        <p>
+          Analysing delivery performance across warehouses and routes,
+          identifying late-delivery patterns and developing operational
+          KPIs to support better decision-making.
+        </p>
+        <a class="project-link"
+           href="https://github.com/Cynotryl07/Mridul-Sharma-Business-Analytics-Portfolio"
+           target="_blank" rel="noopener">View Portfolio Repository →</a>
+      </article>
+
+      <article class="project">
+        <span class="project-tag">Financial Analysis</span>
+        <h3>Dabur – Cost of Capital Analysis</h3>
+        <p>
+          An academic financial analysis project focused on understanding
+          the cost of capital and its importance in business financing
+          and investment decisions.
+        </p>
+        <a class="project-link"
+           href="https://github.com/Cynotryl07/Mridul-Sharma-Business-Analytics-Portfolio"
+           target="_blank" rel="noopener">View Portfolio Repository →</a>
+      </article>
+
+      <article class="project">
+        <span class="project-tag">Comparative Analysis</span>
+        <h3>Hitachi Energy vs Kirloskar</h3>
+        <p>
+          A comparative business and financial analysis exploring
+          organisational performance and industry positioning.
+        </p>
+        <a class="project-link"
+           href="https://github.com/Cynotryl07/Mridul-Sharma-Business-Analytics-Portfolio"
+           target="_blank" rel="noopener">View Portfolio Repository →</a>
+      </article>
+
+      <article class="project">
+        <span class="project-tag">Data Analysis</span>
+        <h3>Excel – Statistical Analysis</h3>
+        <p>
+          Working with spreadsheet-based data analysis, statistical
+          techniques, data interpretation and structured reporting.
+        </p>
+        <a class="project-link"
+           href="https://github.com/Cynotryl07/Mridul-Sharma-Business-Analytics-Portfolio"
+           target="_blank" rel="noopener">View Portfolio Repository →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Capabilities</div>
+      <h2>Skills & Tools</h2>
+      <p>My current learning areas and technical interests.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Data & Analytics</h3>
+        <p>Working with data and developing analytical thinking.</p>
+        <div class="skill-list">
+          <span class="skill">Microsoft Excel</span>
+          <span class="skill">SQL – Learning</span>
+          <span class="skill">R Software</span>
+          <span class="skill">Statistics</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Business Intelligence</h3>
+        <p>Learning to convert data into business insights.</p>
+        <div class="skill-list">
+          <span class="skill">Power BI – Learning</span>
+          <span class="skill">Tableau – Learning</span>
+          <span class="skill">Data Visualisation</span>
+          <span class="skill">Reporting</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Business Skills</h3>
+        <p>Academic and professional problem-solving capabilities.</p>
+        <div class="skill-list">
+          <span class="skill">Financial Analysis</span>
+          <span class="skill">Business Research</span>
+          <span class="skill">Communication</span>
+          <span class="skill">MS Office</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Academic Background</div>
+      <h2>Education</h2>
+    </div>
+
+    <div class="panel">
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>MBA – Business Analytics</h3>
+          <p>Lovely Professional University</p>
+          <p>Current Programme</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Bachelor of Commerce (B.Com)</h3>
+          <p>Guru Nanak Dev University</p>
+          <p>Undergraduate Degree</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Continuous Learning</div>
+      <h2>Certifications</h2>
+      <p>Professional development and additional learning.</p>
+    </div>
+
+    <div class="cert-grid">
+
+      <div class="certificate">
+        <div class="cert-date">November 2026</div>
+        <h3>Complete Guide to Generative AI for Data Analysis and Data Science</h3>
+        <p>LinkedIn Learning</p>
+        <a class="project-link" href="certificates/">View certificate files →</a>
+      </div>
+
+      <div class="certificate">
+        <div class="cert-date">December 2026</div>
+        <h3>Getting Started with Custom GPTs, Copilots, and AI Agents</h3>
+        <p>LinkedIn Learning</p>
+        <a class="project-link" href="certificates/">View certificate files →</a>
+      </div>
+
+      <div class="certificate">
+        <div class="cert-date">October 2026</div>
+        <h3>Programming Foundations: Fundamentals</h3>
+        <p>LinkedIn Learning</p>
+        <a class="project-link" href="certificates/">View certificate files →</a>
+      </div>
+
+      <div class="certificate">
+        <div class="cert-date">October 2026</div>
+        <h3>Communicating with Confidence</h3>
+        <p>LinkedIn Learning</p>
+        <a class="project-link" href="certificates/">View certificate files →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Let's Connect</h2>
+      <p>
+        I am interested in business analytics, learning opportunities
+        and connecting with professionals in the analytics field.
+      </p>
+
+      <div class="buttons" style="justify-content:center">
+        <a class="btn btn-primary"
+           href="https://github.com/Cynotryl07"
+           target="_blank" rel="noopener">GitHub Profile</a>
+
+        <a class="btn btn-outline"
+           href="https://github.com/Cynotryl07/Mridul-Sharma-Business-Analytics-Portfolio"
+           target="_blank" rel="noopener">Portfolio Repository</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Mridul Sharma. Built with HTML, CSS & JavaScript.
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
